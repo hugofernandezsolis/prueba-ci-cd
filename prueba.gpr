@@ -1,3 +1,19 @@
-project Test is
-   
-end Test;
+with "aunit";
+
+project Prueba is
+
+   for Source_Dirs use ("src/", "config/", "tests/");
+   for Object_Dir use "obj/";
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("prueba.adb", "Tests_Runner.adb");
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");
+   end Binder;
+
+   package Install is
+      for Artifacts (".") use ("share");
+   end Install;
+
+end Prueba;
